@@ -5,11 +5,13 @@ description: Use when someone asks for an AIOS audit, asks to score their setup 
 
 ## What this skill does
 
-Scores the current Claude Code project against **The Stack** — the five-layer model in `references/the-stack.md`. Reads widely, writes almost nothing. Each layer is worth 20 points. Reports a total out of 100, names what's strong, and ranks the gaps by how much they're costing.
+Scores the current Claude Code project against **The Stack** — the five-layer model in `references/the-stack.md`. Reads widely, writes one dated report. Each layer is worth 20 points. Reports a total out of 100, names what's strong, and ranks the gaps by how much they're costing.
 
 **This is a structural audit.** It answers *"is this thing built right?"* — are the files, registries, guardrails, and triggers in decent shape. It does not answer *"what should I build next?"* That's `/level-up`. Keep the two separate; a structural fix list and a capability wishlist are different conversations and mixing them produces neither.
 
-The first run is a baseline, and it will be low. That's fine and expected. The value is in the second run, and the eighth.
+The first run is a baseline, and it will be low. That's fine and expected. The value is in the second run, and the eighth. That is why every run is saved and compared with the one before it.
+
+**Score evidence, not presence.** A file that exists is not a workflow that ran. A key in `.env` is not a live connection. A skill named `daily-brief` is not a brief that arrived. Where you cannot see proof that something worked, give the lower score and say what proof would raise it.
 
 ## Today's context
 
@@ -29,6 +31,14 @@ The first run is a baseline, and it will be low. That's fine and expected. The v
 Full definitions, build order, and per-layer failure modes live in `references/the-stack.md`. Read it if a scoring call is ambiguous.
 
 ## Execution
+
+### Step 0 — Read the last audit
+
+Look in `audits/` for earlier reports from this same project. Read the most recent one. Note its total, its five layer scores, and its list of gaps with their IDs.
+
+- **No earlier report:** this run is the baseline. Say so. Show no change figures.
+- **An earlier report on a different rubric or a different project:** do not compare totals. Say the scores are not comparable and why.
+- **Other files in `audits/`** (cost, code, security) are not AIOS audits. Ignore them.
 
 ### Step 1 — Find the shape of the project
 
@@ -53,7 +63,7 @@ Use Glob and Read to check for:
 **Guardrails** — a permissions/authority section in `CLAUDE.md`, a `references/guardrails.md`, `.claude/rules/*.md`, or `rollout-phase` / autonomy-level frontmatter inside skills.
 **Templates** — `templates/` or `.claude/templates/`.
 **Triggers** — the `hooks` key in `.claude/settings.json`, scheduled jobs, or skills named `morning-*`, `daily-*`, `weekly-*`, `monthly-*`, `standup`.
-**Unprompted output** — a folder like `briefs/`, `reports/`, `digests/`, or `audits/` holding files nobody asked for by hand.
+**Unprompted output** — a folder like `briefs/`, `reports/` or `digests/` holding files nobody asked for by hand. `audits/` does not count: this skill writes it.
 
 ### Step 2 — Score the five layers
 
@@ -95,12 +105,12 @@ A connection counts through **any** mechanism. This kit is API-first and does no
 
 | Criterion | Pts | How to detect |
 |---|---|---|
-| 3 or more skills installed | 7 | Count `.claude/skills/*/SKILL.md` |
-| At least one skill the user wrote | 7 | Any skill outside the shipped set — `onboard`, `audit`, `level-up` — and outside common third-party skills |
+| At least one skill has been run for real | 7 | Evidence of use: a filled `context/`, a capture in `brainstorms/`, a saved audit, a `/level-up` entry in the decision log. Installed and never run scores 0. |
+| At least one skill the user wrote | 7 | Any skill outside the shipped set — `onboard`, `grill-me`, `link`, `audit`, `level-up`, `3d-brain` — and outside common third-party skills |
 | At least one agent defined | 3 | `.claude/agents/*.md` count ≥ 1 |
 | Templates in use | 3 | `templates/` or `.claude/templates/` holds at least one file |
 
-The second row is the one that matters. A kit running only its own three skills has not turned this layer on.
+The second row is the one that matters. A kit running only the skills it shipped with has not turned this layer on.
 
 #### Judgment — 20 pts
 
@@ -122,7 +132,7 @@ If nothing at all is found here, score 0 and say so plainly. This is the highest
 |---|---|---|
 | At least one thing fires without a prompt | 8 | A hook in `.claude/settings.json`, a scheduled job, or a skill named `daily-*` / `weekly-*` / `morning-*` / `standup` |
 | The system is in active use | 6 | Skills or context files modified in the last 30 days, or a decision logged in the last 30 days |
-| Unprompted work has actually landed | 6 | A `briefs/`, `reports/`, `digests/`, or `audits/` folder holding recent generated output |
+| Unprompted work has actually landed | 6 | A `briefs/`, `reports/` or `digests/` folder holding recent generated output. Never `audits/`. |
 
 A schedule that exists but has never produced anything scores the first row and not the third. Say that in the report — it's the most common form of fake autonomy.
 
@@ -172,8 +182,15 @@ Initiative  {bar}  {n}/20  {label}
 ## What's working
 - {1-3 bullets, drawn from the highest-scoring criteria}
 
+## Since the last audit ({previous date}, {previous total}/100)
+| Gap | Then | Now | What the evidence shows |
+|---|---|---|---|
+| {ID} {gap} | {open / closed} | {new / still open / closed / reopened / not rechecked} | {one line} |
+
+(First run: replace this section with "Baseline. Nothing to compare yet.")
+
 ## Top 3 gaps, by leverage
-1. **{gap}** (-{pts} × {multiplier})
+1. **{ID} · {gap}** (-{pts} × {multiplier})
    → {concrete next step}
 2. **{gap}** (-{pts} × {multiplier})
    → {concrete next step}
@@ -191,22 +208,33 @@ Structure only. For what your AIOS could DO but can't yet, run /level-up.
 
 **Stages:** 0-39 Foundation · 40-69 Trained · 70-89 Trusted · 90-100 Autonomous.
 
-### Step 5 — Offer to save it
+### Step 5 — Save it, every time
 
-Ask once: *"Save this to `audits/audit-{date}.md` so you can watch the score move?"* If yes, write it and create `audits/` if needed. This is the only file this skill is allowed to create.
+Do not ask. Write the report to `audits/audit-{YYYY-MM-DD}-{HHMM}.md` and create `audits/` if needed. Then read the file back and give the user its path.
+
+- **Never overwrite.** A second run on the same day gets its own file. Earlier reports are never edited, even when a later run closes one of their gaps.
+- **Give every gap an ID** (`G-01`, `G-02`, and so on) the first time it appears, and keep that ID in every later report. That is how a gap gets tracked from open to closed.
+- **Carry the whole list forward**, not only the top three. A gap you did not look at this time is "not rechecked". It is not closed.
+- **Closed needs proof.** Mark a gap closed only when you can see the thing working today. "The user said they fixed it" is not proof. A changed timestamp is not proof.
+- **Explain the change in the score.** Separate what was repaired from what you could simply see better this time. A score can drop because you found something that was always broken.
+- **If the user says not to save,** do not save, and say "not saved at your request". If the write fails, say "report not saved", give the reason, and print the report in chat.
+
+`audits/` is gitignored in this kit. Reports describe a private setup.
 
 ## Rules
 
-1. **Read-only, with one exception.** Never touch `CLAUDE.md`, memory, skills, or context. The saved audit report is the sole write.
+1. **Read-only, with one exception.** Never touch `CLAUDE.md`, memory, skills, or context. Never repair what you find. The saved audit report is the sole write.
 2. **Be honest, not kind.** Most real setups land between 30 and 65. A 95 should be rare enough to be a story. Inflated scores make the second run meaningless.
 3. **Judgment gets scored even when it's uncomfortable.** Do not soften a zero here. Name it and put it at the top of the gap list.
 4. **Credit intent over filenames.** Different names, same substance, full points.
 5. **Don't recommend skills that don't exist.** Point at what's actually installed or what the user can write.
 6. **Finish in under a minute.** Read targeted files. Count skill folders without reading each one in full.
 7. **Fuzzy detection is fine.** Where hooks or schedules aren't cleanly visible, infer from naming and say you inferred it.
+8. **Hand the top gap to `/level-up`.** End by offering it. A repair to something that already exists counts as that week's shipped thing. Then run `/audit` again to prove the fix.
 
 ## Verification (for the implementer)
 
+- **Second run.** Run twice. Expected: two files in `audits/`, the first unchanged, the second carrying the same gap IDs with a status for each.
 - **Fresh clone.** Expected: roughly 15-30/100, Judgment and Initiative near zero, top gap is Memory or Reach. A fresh clone scoring 60 means the rubric is too generous.
 - **Guardrails test.** Take a mature setup and delete every autonomy declaration. Expected: Judgment collapses and moves to the top of the gap list at 4x.
 - **Fake autonomy test.** A project with a scheduled hook that has produced nothing. Expected: 8 points in Initiative, not 20, and the report says so.

@@ -4,7 +4,7 @@ A free, MIT-licensed kit that turns Claude Code into your personal **AI Operatin
 
 Not a chatbot you visit. A system that knows your business, reaches your tools, does your repeatable work, and eventually runs some of it without being asked.
 
-Built for operators — solo founders, small-business owners, managers, consultants, creators. You do not need to be a developer. If you can clone a folder and answer seven questions out loud, you can run this.
+Built for operators — solo founders, small-business owners, managers, consultants, creators. You do not need to be a developer. If you can download a folder and answer seven questions out loud, you can run this.
 
 ---
 
@@ -60,31 +60,37 @@ Full breakdown in [`references/the-stack.md`](references/the-stack.md). `/audit`
 
 ---
 
-## What ships — 3 skills
+## What ships — 6 skills
 
-Lean on purpose. One sets you up, two keep you compounding.
+One sets you up. Two keep what it knows current. Two keep it improving. One lets you see it.
 
 | Skill | Type | When to run |
 |---|---|---|
-| `/onboard` | Setup wizard, one-time | Day 1, right after you clone. A 7-question interview, ~15 minutes. Writes your Day-1 files and fills `CLAUDE.md`. |
-| `/audit` | Recurring, structural | Day 7, then weekly. Scores the five layers out of 100 and ranks your gaps by leverage. Read-only. |
-| `/level-up` | Recurring, functional | Day 14, then weekly. The Shift interview. One run = one shipped automation. |
+| `/onboard` | Setup wizard, one-time | Day 1, right after you download it. A 7-question interview, ~15 minutes. Writes your Day-1 files and fills `CLAUDE.md`. |
+| `/grill-me` | Interview, any time | Whenever the business changes or a plan needs testing. One question at a time, every answer saved to `brainstorms/` before the next is asked. |
+| `/link` | Routing, any time | When you add a project, a folder or an important file. Adds one line so your AIOS can find it later. |
+| `/audit` | Recurring, structural | Day 7, then weekly. Scores the five layers out of 100 on evidence, saves a dated report, and compares it with the last one. Changes nothing else. |
+| `/level-up` | Recurring, functional | Day 14, then weekly. The Shift interview. One run = one shipped automation, or one audit gap closed and proven. |
+| `/3d-brain` | Explorer, optional | When you have enough notes to be worth looking at. Builds a 3D globe of your saved knowledge on your own machine. Needs Node.js 22. |
 
 `/audit` asks *"is this built right?"* `/level-up` asks *"what leverage am I still missing?"* Run them in that order — fixing structure first makes the capability planning worth doing.
 
-You add every skill after these three yourself, through `/level-up`. That's the design.
+`/onboard` is a snapshot of you on Day 1. `/grill-me` is how that snapshot stays true. Run it when you take on a new client type, change your pricing, or cannot explain a plan cleanly yet.
+
+You add every skill after these six yourself, through `/level-up`. That's the design.
 
 ---
 
 ## Quick start
 
 1. **Install [VS Code](https://code.visualstudio.com)** and add the **Claude Code** extension. Sign in.
-2. **Clone this repo** into a folder you'll actually keep, and open it in VS Code.
+2. **Download this folder** (the green **Code** button, then **Download ZIP**). Unzip it into a place you'll actually keep, and open that folder in VS Code.
 3. **Run `/onboard`.** Answer the seven questions honestly. Voice samples get pasted, not typed — that rule is real, see below.
 4. **Use it for a week.** Bring it real questions and real decisions. Log the decisions in `decisions/log.md`.
-5. **Day 7 — run `/audit`.** Take the score. Close the top gap.
-6. **Day 14 — run `/level-up`.** Ship the one automation it surfaces.
-7. **Every week after** — `/level-up` on a Friday. One shipped thing per week. A year of that compounds into something no SaaS subscription gives you.
+5. **Any day — run `/grill-me`** when something about the business changes. **Run `/link`** when you add a folder it should know about.
+6. **Day 7 — run `/audit`.** Take the score. Close the top gap.
+7. **Day 14 — run `/level-up`.** Ship the one automation it surfaces.
+8. **Every week after** — `/level-up` on a Friday. One shipped thing per week. A year of that compounds into something no SaaS subscription gives you.
 
 **About the voice samples:** `/onboard` will ask you to paste two things you've written recently — an email, a post, a DM. Paste them raw. Don't type fresh prose into the chat, because anything you write mid-conversation is already shaped by the conversation, and you'll teach it a voice that isn't yours.
 
@@ -95,6 +101,7 @@ You add every skill after these three yourself, through `/level-up`. That's the 
 ```
 AIOS/
 ├── README.md
+├── START-HERE.txt                ← The first steps, in plain text.
 ├── CLAUDE.md                     ← Your operating manual. Filled by /onboard.
 ├── EXPANSIONS.md                 ← What to add as you outgrow the base
 ├── LICENSE
@@ -108,11 +115,16 @@ AIOS/
 ├── decisions/
 │   └── log.md                    ← Append-only: what was decided, and why
 ├── archives/                     ← Old stuff. Don't delete. Move it here.
+├── brainstorms/                  ← Created by /grill-me. Saved interviews (gitignored)
+├── audits/                       ← Created by /audit. Dated reports (gitignored)
 └── .claude/
     └── skills/
         ├── onboard/SKILL.md
+        ├── grill-me/SKILL.md
+        ├── link/SKILL.md
         ├── audit/SKILL.md
-        └── level-up/SKILL.md
+        ├── level-up/SKILL.md
+        └── 3d-brain/             ← Skill plus the app it builds from
 ```
 
 [`EXPANSIONS.md`](EXPANSIONS.md) covers what to add later — `projects/`, `templates/`, `scripts/`, `.claude/agents/`, sub-OS folders — and, just as usefully, what never to add.
@@ -130,6 +142,8 @@ When you do wire something, prefer a thin command or script you call on demand o
 ## License
 
 MIT. See [`LICENSE`](LICENSE). Use it, fork it, teach it, sell what you build with it.
+
+The frameworks, The Shift and The Stack, and the writing in this kit are Toffer Lorenzana's. The kit began from Nate Herk's MIT-licensed [AIS-OS](https://github.com/nateherkai/AIS-OS). The `/3d-brain` application is his work, and `/grill-me`, `/link` and the audit history are adapted from his. His copyright notice is kept in `LICENSE`, as the license requires.
 
 ---
 

@@ -16,7 +16,7 @@ Identity, offer, ICP. One paragraph each is fine.
 
 ---
 
-## Q2 — Paste 1-2 things you've written recently. Don't edit them.
+## Q2 — Paste two things you've written recently. Don't edit them.
 
 An email, a LinkedIn post, a DM, a doc — anything that sounds like you when you're not trying. **Paste verbatim.** Do not type these mid-conversation with Claude — chat-shaped samples are worse than no samples (voice contamination).
 
@@ -32,7 +32,7 @@ An email, a LinkedIn post, a DM, a doc — anything that sounds like you when yo
 
 ## Q3 — What are your 2-3 biggest priorities for the next 90 days?
 
-Quarterly priorities. Not yearly aspirations. Things that, if not done by July, would make you say "I wasted Q2."
+Quarterly priorities. Not yearly aspirations. Things that, if not done by the end of this quarter, would make you say "I wasted it."
 
 ```
 1. [Priority 1]

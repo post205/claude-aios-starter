@@ -12,9 +12,15 @@ Single combined wizard. Reads or writes `aios-intake.md` (the canonical intake),
 ## When NOT to run this
 
 - If the user has already onboarded and wants to refresh: still run, but skip questions already answered (idempotent).
-- If the user wants to add a new connection: that's not onboarding — point them at `connections.md` to edit directly, or schedule a `/level-up` Phase 2 walk.
+- If the user wants to add a new connection: that's not onboarding — point them at `connections.md` to edit directly, or bring it to the next `/level-up` run.
 
 ## Execution
+
+### If this is not a fresh kit
+
+Read `CLAUDE.md` first. The paths below are this kit's defaults. If the project already keeps its context, voice or connections somewhere else, use those files. Do not create a second copy of the truth beside them. In a `CLAUDE.md` someone has already written, fill only the parts onboarding owns and leave every other instruction as it is.
+
+If `aios-intake.md` is missing, copy the bundled [intake template](assets/aios-intake.md) to the project root and work from that. Pre-fill an answer only when an existing file states it outright, and say which file. Everything else is left for the interview.
 
 ### Step 1: Read the intake
 
@@ -78,6 +84,8 @@ Tomorrow: pick one tool from connections.md and wire it up (manual MCP install o
 Day 7: run /audit to see your score.
 ```
 
+If the user asks what to do when their business changes, the answer is `/grill-me`. Onboarding is the Day-1 snapshot. `/grill-me` keeps it current.
+
 When the user runs the closing prompt ("what should I focus on this week?"), respond using only the new context files. Hit:
 - 3-bullet priority list, in their voice register from Q2
 - Each bullet ties back to a stated 90-day priority from Q3
@@ -92,7 +100,7 @@ That closing question seeds Move 1 of The Shift (Question) before `/level-up` fo
 3. **One-shot scaffold.** After Step 2 ends, write Step 3 files in a single batch. No multi-turn confirmation. The user iterates by editing `aios-intake.md` and re-running.
 4. **Idempotent.** Re-running with an edited intake refreshes context files; backs up originals to `archives/intake-{ts}/`. Skips questions already answered unless the user wants to revise.
 5. **Closing screen is three lines.** Not a menu.
-6. **No extra skills generated.** Don't scaffold `/today`, `/draft`, `/connect`, etc. The kit ships 3 skills; the user authors more via `/level-up`.
+6. **No extra skills generated.** Don't scaffold `/today`, `/draft`, `/connect`, etc. The kit ships six skills: `/onboard`, `/grill-me`, `/link`, `/audit`, `/level-up` and `/3d-brain`. The user authors more via `/level-up`.
 7. **Read-only on `references/the-shift.md`.** It already ships in the kit. Don't overwrite.
 8. **No `.env` writes.** Don't ask for API keys on Day 1. Connections come Day 2.
 

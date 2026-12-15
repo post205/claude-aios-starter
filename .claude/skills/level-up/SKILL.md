@@ -29,9 +29,19 @@ This is the brain-rewire mechanism. The kit doesn't need cron jobs to anchor beh
 - `references/the-shift.md` — the framework (used to quote principles back)
 - `decisions/log.md` — recent decisions (what's already shipped or considered)
 - `.claude/skills/*/SKILL.md` frontmatter — what capabilities exist
-- Recent `audits/audit-{date}.md` if present
+- The most recent report in `audits/`, if there is one
 
 ## Execution — three moves
+
+### Coming from an audit
+
+If the user brings a gap from `/audit`, or there is a recent report in `audits/`, start there. Take the gap, the evidence for it and what "closed" would look like into Move 1 as the first candidate. Ask only for what the report does not already say. Do not restart a generic interview.
+
+- **The fix is a missing route:** ask the user to type `/link`. Claude cannot start that skill.
+- **The fix is a workflow that exists but fails:** repair that workflow. Do not build a second skill beside it.
+- **A verified repair is this run's one shipped thing.** Skip the scaffolding steps that only apply to new artifacts.
+
+Close with the proof that the repair works, and tell the user to run `/audit` again. Never promise a higher score. The next audit decides that.
 
 ### Move 1 — QUESTION interview (find the candidate)
 
@@ -107,12 +117,10 @@ Once chosen, route to the appropriate scaffolder:
 - `skill-builder` if user has it locally
 - Otherwise write a SKILL.md / agent file inline with frontmatter, location, and contents
 
-**Every scaffolded artifact ships with this header at top:**
+**Every scaffolded artifact carries this line in its frontmatter, next to its `name` and `description`:**
 
 ```markdown
----
 rollout-phase: 1  # Phase 1 — Training wheels. Run manually first.
----
 ```
 
 This locks the user into Phase 1 of the training-wheels rollout on first build. They can't silently skip manual validation. Phase advances only by explicit edit.
@@ -128,7 +136,7 @@ Surface the Build principles when scaffolding:
 Every `/level-up` run produces:
 
 1. **One `decisions/log.md` entry** — dated, with the Cut spec
-2. **One scaffolded artifact** — prompt, skill, or agent file
+2. **One shipped thing** — a prompt, skill, or agent file, or a verified repair of a workflow that already existed
 3. **A one-screen close** — what was scoped, what was built, and the Phase 1 (training wheels) reminder
 
 ## Critical implementation rules
@@ -140,7 +148,7 @@ Every `/level-up` run produces:
 5. **Boring-wins default in Build handoff.** Default = highest non-AI option.
 6. **Tie-to-a-number is mandatory.** If the user can't name a bucket + metric, skill stops.
 7. **Training-wheels rollout ships into every artifact.** `rollout-phase: 1` in frontmatter.
-8. **Read-only on user files except `decisions/log.md` and the new artifact.** Don't modify other existing files.
+8. **Read-only on user files except `decisions/log.md` and the one artifact.** When the run is an audit repair, the one artifact is the existing workflow or route being repaired. Don't modify anything else.
 
 ## Verification (for the implementer)
 

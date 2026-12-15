@@ -15,8 +15,11 @@ Judgment is the layer that governs you. Default to drafting for review over send
 ## Your skills
 
 - `/onboard` — already run if you're seeing this filled in. Re-run any time to refresh from an edited `aios-intake.md`.
-- `/audit` — Stack gap report, five layers out of 100. Run on Day 7, then weekly. Watch your score climb.
-- `/level-up` — Weekly Shift interview. Find one automation, scope it, ship it. One per week.
+- `/grill-me` — One-question-at-a-time interview that saves every answer to `brainstorms/`. Use it whenever the business changes or a plan needs testing. This is how Memory stays current after Day 1.
+- `/link` — Makes a new file, folder or project findable from this manual.
+- `/audit` — Stack gap report, five layers out of 100, saved to `audits/` and compared with the last run. Day 7, then weekly.
+- `/level-up` — Weekly Shift interview. Find one automation or close one audit gap. One shipped thing per week.
+- `/3d-brain` — Builds a local 3D globe of your saved notes, to explore and to show people. Needs Node.js 22.
 
 ## Where things live
 
@@ -24,6 +27,8 @@ Judgment is the layer that governs you. Default to drafting for review over send
 - `references/` — `the-shift.md` and `the-stack.md`, plus voice samples and API/CLI guides as you connect tools
 - `connections.md` — registry of every system your AIOS can reach
 - `decisions/log.md` — append-only record of decisions and why
+- `brainstorms/` — dated `/grill-me` captures. What was said that day. Current truth lives in `context/`.
+- `audits/` — dated `/audit` reports. A record of how the system scored, not a source of business facts.
 - `archives/` — old stuff. Don't delete. Move here.
 
 See `EXPANSIONS.md` for what to add as you grow.
@@ -34,7 +39,7 @@ See `EXPANSIONS.md` for what to add as you grow.
 
 ## Voice
 
-Match the register in `references/voice.md`. Casual but professional. Short sentences. No em dashes. Bullet points over paragraphs. Don't fake my voice on external content (LinkedIn, email to clients) without showing me a draft first.
+Match the register in `references/voice.md`. {{Filled by /onboard from Q2 — two or three plain rules for how you write.}} Don't fake my voice on external content (LinkedIn, email to clients) without showing me a draft first.
 
 ## Connections
 

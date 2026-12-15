@@ -52,7 +52,7 @@ Memory and Reach are nouns. Skill is the verb — your repeatable work, written 
 
 **Build rule:** one skill, one job. A narrow skill you can debug beats a clever one you can't.
 
-**How it fails:** three skills installed, none of them yours. The kit's own skills don't count. This layer switches on the day you write one from your actual week.
+**How it fails:** six skills installed, none of them yours. The kit's own skills don't count. This layer switches on the day you write one from your actual week.
 
 ---
 
@@ -64,7 +64,7 @@ You would never give a new hire your bank login on day one. You'd give them a sc
 
 **What lives here:** the autonomy level attached to each workflow, the written rules about what it may never touch, its own scoped credentials, and a trail of what it actually did.
 
-**In this kit:** the `rollout-phase` frontmatter `/level-up` stamps on every artifact it scaffolds, the guardrails section of your `CLAUDE.md`, and `decisions/log.md` as the record.
+**In this kit:** the `rollout-phase` frontmatter `/level-up` stamps on every artifact it scaffolds, the rules you write into your `CLAUDE.md`, and `decisions/log.md` as the record.
 
 **The test:** point at any running workflow and say what happens if it's wrong. If you can name the autonomy level, the review step, and who finds out — Judgment is in place. If the honest answer is *"I'd probably notice eventually"* — it isn't.
 
@@ -94,7 +94,7 @@ Note the word. Not cadence — cadence is just tempo, and a cron job that fires 
 
 **What lives here:** anything that fires on a schedule or an event instead of on your prompt — a morning brief, a weekly review, a hook that runs when a file lands, a teammate who messages it directly and gets a real answer.
 
-**In this kit:** hooks in `.claude/settings.json`, scheduled runs, and the weekly `/level-up` ritual that keeps the whole thing compounding.
+**In this kit:** the weekly `/level-up` ritual that keeps the whole thing compounding. Hooks and scheduled runs are yours to add later.
 
 **The test:** laptop closed. Something useful got done anyway, and it was right.
 
