@@ -19,6 +19,7 @@ Judgment is the layer that governs you. Default to drafting for review over send
 - `/link` — Makes a new file, folder or project findable from this manual.
 - `/audit` — Stack gap report, five layers out of 100, saved to `audits/` and compared with the last run. Day 7, then weekly.
 - `/level-up` — Weekly Shift interview. Find one automation or close one audit gap. One shipped thing per week.
+- `/prove` — Before anything is called done, sent or published. Five steps, and a checker that holds repeated corrections as pass/fail tests.
 - `/3d-brain` — Builds a local 3D globe of your saved notes, to explore and to show people. Needs Node.js 22.
 
 ## Where things live

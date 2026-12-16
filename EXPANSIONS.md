@@ -1,6 +1,6 @@
 # EXPANSIONS — what to add as you grow
 
-The kit ships lean on purpose. Six skills, a handful of folders, two framework references. That's it. As you use it, you'll outgrow the base — this guide tells you what to add, when, and why.
+The kit ships lean on purpose. Seven skills, a handful of folders, two framework references. That's it. As you use it, you'll outgrow the base — this guide tells you what to add, when, and why.
 
 The AIOS structure should look like a small, well-run business. Not a hoarder's basement.
 
@@ -17,7 +17,7 @@ The AIOS structure should look like a small, well-run business. Not a hoarder's 
 | `audits/` | Saved `/audit` reports. Created on first use. |
 | `archives/` | Old files. Don't delete — move here. |
 | `connections.md` | Registry of every system your AIOS can reach. |
-| `.claude/skills/` | Your skills: `/onboard`, `/grill-me`, `/link`, `/audit`, `/level-up`, `/3d-brain`. Add more via `/level-up`, and only when one solves a real need. |
+| `.claude/skills/` | Your skills: `/onboard`, `/grill-me`, `/link`, `/audit`, `/level-up`, `/prove`, `/3d-brain`. Add more via `/level-up`, and only when one solves a real need. |
 | `aios-intake.md` | Source-of-truth for `/onboard`. Edit and re-run any time. |
 | `CLAUDE.md` | Root operating manual. Filled by `/onboard`. Edit when your role/voice changes. |
 

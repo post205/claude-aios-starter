@@ -12,7 +12,7 @@ Before you begin: install VS Code, add the Claude Code extension inside it, and 
 
 5. When it finishes, ask it: Based on my priorities, what should I focus on this week?
 
-After the first week, type /audit. It scores your setup and saves the report, so the next audit can show what changed. Then type /level-up to build one useful thing.
+After the first week, type /audit. It scores your setup and saves the report, so the next audit can show what changed. Then type /level-up to build one useful thing. Type /prove when you want a piece of work checked before you send it.
 
 If typing / shows no skills, you opened the wrong folder. Open the one that has CLAUDE.md directly inside it, then close and reopen VS Code.
 

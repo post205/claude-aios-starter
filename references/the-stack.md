@@ -52,7 +52,7 @@ Memory and Reach are nouns. Skill is the verb — your repeatable work, written 
 
 **Build rule:** one skill, one job. A narrow skill you can debug beats a clever one you can't.
 
-**How it fails:** six skills installed, none of them yours. The kit's own skills don't count. This layer switches on the day you write one from your actual week.
+**How it fails:** seven skills installed, none of them yours. The kit's own skills don't count. This layer switches on the day you write one from your actual week.
 
 ---
 

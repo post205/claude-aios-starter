@@ -60,9 +60,9 @@ Full breakdown in [`references/the-stack.md`](references/the-stack.md). `/audit`
 
 ---
 
-## What ships — 6 skills
+## What ships — 7 skills
 
-One sets you up. Two keep what it knows current. Two keep it improving. One lets you see it.
+One sets you up. Two keep what it knows current. Two keep it improving. One checks the work. One lets you see it.
 
 | Skill | Type | When to run |
 |---|---|---|
@@ -71,13 +71,14 @@ One sets you up. Two keep what it knows current. Two keep it improving. One lets
 | `/link` | Routing, any time | When you add a project, a folder or an important file. Adds one line so your AIOS can find it later. |
 | `/audit` | Recurring, structural | Day 7, then weekly. Scores the five layers out of 100 on evidence, saves a dated report, and compares it with the last one. Changes nothing else. |
 | `/level-up` | Recurring, functional | Day 14, then weekly. The Shift interview. One run = one shipped automation, or one audit gap closed and proven. |
+| `/prove` | Check, any time | Before anything is called done, sent or published. Five steps, plus a checker that turns the corrections you repeat into pass/fail tests. |
 | `/3d-brain` | Explorer, optional | When you have enough notes to be worth looking at. Builds a 3D globe of your saved knowledge on your own machine. Needs Node.js 22. |
 
 `/audit` asks *"is this built right?"* `/level-up` asks *"what leverage am I still missing?"* Run them in that order — fixing structure first makes the capability planning worth doing.
 
 `/onboard` is a snapshot of you on Day 1. `/grill-me` is how that snapshot stays true. Run it when you take on a new client type, change your pricing, or cannot explain a plan cleanly yet.
 
-You add every skill after these six yourself, through `/level-up`. That's the design.
+You add every skill after these seven yourself, through `/level-up`. That's the design.
 
 ---
 
@@ -124,6 +125,7 @@ AIOS/
         ├── link/SKILL.md
         ├── audit/SKILL.md
         ├── level-up/SKILL.md
+        ├── prove/                ← Skill plus its checker and your rules
         └── 3d-brain/             ← Skill plus the app it builds from
 ```
 
