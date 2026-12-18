@@ -1,9 +1,14 @@
 ---
 name: prove
-description: Use before saying any piece of work is finished, and before anything is sent, published, paid or deleted. Also use when someone says "prove it", "check it", "is it really done", "make sure it will not fail", or corrects the same thing a second time ("I told you", "again", "stop doing that"). Five steps - say what the proof is, use the thing as a real person would, have a fresh reviewer grade it, stop at one-way doors, and turn a repeated correction into a pass/fail check in rules/.
+description: By Toffer Lorenzana. Use before saying any piece of work is finished, and before anything is sent, published, paid or deleted. Also use when someone says "prove it", "check it", "is it really done", "make sure it will not fail", or corrects the same thing a second time ("I told you", "again", "stop doing that"). Five steps - say what the proof is, use the thing as a real person would, have a fresh reviewer grade it, stop at one-way doors, and turn a repeated correction into a pass/fail check in rules/.
+metadata:
+  author: Toffer Lorenzana (https://toffspot.com)
 ---
 
 # Prove
+
+Made by Toffer Lorenzana. The five steps come from a December 2026 talk by Lauren Tan, as
+reported by Nate Herk.
 
 Building with AI is cheap now. Checking is where the effort goes. This skill is how work
 gets checked before it is called done.
@@ -40,6 +45,11 @@ what it is for. Do not give it your conclusion. Fix what it finds, or say why yo
 If no Agent tool is available, tell the user to open a new conversation, paste the work,
 and ask "what is wrong with this?"
 
+**For writing, the reviewer is the prose judge.** Anything written in the user's voice goes
+through `judge.md` in this folder before the user sees it as finished. It is a new reviewer
+that reads the user's slop register and the draft, and returns the lines that fail. Run
+`check.py` first. The judge is for what a pattern cannot see.
+
 ### 4. Stop at one-way doors
 
 Sending, paying, deleting and publishing cannot be taken back. Each one needs the user's
@@ -63,10 +73,14 @@ file, ask the user. A file waives one rule with the text `checks-allow: <rule-id
 
 **When the user corrects the same thing a second time, write a check that day.**
 
+**When the user calls a line slop, do it the first time.** Use the `slop-register` skill:
+record the line, write the check, prove the check works.
+
 1. Add `rules/<id>.json`:
    - `id`, `added` (the date), `why` (the user's words)
    - `files` (name patterns such as `*.md`), optional `not_files`, optional `paths` / `not_paths` (parts of the full path)
-   - `target`: `raw` (the file as written), `text` (what a reader sees on an HTML page), or `headings` (the text of every h1 and h2)
+   - `target`: `raw` (the file as written), `text` (what a reader sees on an HTML page), `prose` (a page's visible text, or a document without its front matter, code, links and quoted lines), or `headings` (the text of every h1 and h2)
+   - optional `doc_paths`: a page is checked anywhere, but a `.md` or `.txt` file only inside these folders
    - `pattern` (a regular expression), optional `flags`
    - `message` (what to do about it)
    - `fails`: the exact thing the user rejected. `passes`: what replaced it.
@@ -81,7 +95,14 @@ field or a key in a file. A judgment call stays a written rule in `CLAUDE.md`.
 
 ## What ships in rules/
 
-One rule, `no-secrets-in-files`. The rest are yours to add. `check.py --list` shows them.
+Five rules. `check.py --list` shows them.
+
+- `no-secrets-in-files` catches a password or key written into a file.
+- Four `slop-*` rules catch common AI wording: stock words, "it's not X, it's Y", setup
+  phrases and chatbot phrases. They are a starting point. If you write that way yourself,
+  delete the rule file.
+
+The rest are yours to add. The `slop-register` skill adds one each time you reject a line.
 
 ## Checking every file automatically (optional)
 

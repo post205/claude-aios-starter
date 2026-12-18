@@ -12,7 +12,7 @@ Before you begin: install VS Code, add the Claude Code extension inside it, and 
 
 5. When it finishes, ask it: Based on my priorities, what should I focus on this week?
 
-After the first week, type /audit. It scores your setup and saves the report, so the next audit can show what changed. Then type /level-up to build one useful thing. Type /prove when you want a piece of work checked before you send it.
+After the first week, type /audit. It scores your setup and saves the report, so the next audit can show what changed. Then type /level-up to build one useful thing. Type /prove when you want a piece of work checked before you send it. Type /storm-research and a question when a decision rests on facts you have not checked. Type /taste before a website or a slide is designed, and Claude shows you three real designs to pick from first. When a line Claude wrote sounds like AI to you, say so, and /slop-register keeps it from coming back.
 
 If typing / shows no skills, you opened the wrong folder. Open the one that has CLAUDE.md directly inside it, then close and reopen VS Code.
 
@@ -20,4 +20,4 @@ Your answers are saved as files in this folder. Keep your copy private. Do not u
 
 The README.md in this folder has the longer version. If Toffer is training you, the guide with pictures is at https://toffspot.com/aios and he gives you the passcode.
 
-Built on the AIS-OS template by Nate Herk, MIT License. This version is by Toffer Lorenzana.
+Built on the AIS-OS template by Nate Herk, MIT License. This version is by Toffer Lorenzana. SKILLS.md lists every skill and who made it.

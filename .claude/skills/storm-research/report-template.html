@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{QUESTION}}</title>
+<style>
+  :root {
+    --ink: #14161a; --soft: #5a6069; --line: #d9dce1; --bg: #ffffff; --wash: #f4f5f7;
+    --accent: #0b5cad; --good: #1a7a43; --warn: #9a6200; --bad: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; }
+  h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.01em; }
+  h2 { font-size: 22px; line-height: 1.25; margin: 56px 0 14px; padding-top: 20px; border-top: 2px solid var(--ink); }
+  h3 { font-size: 17px; margin: 0 0 6px; }
+  p { margin: 0 0 14px; }
+  a { color: var(--accent); overflow-wrap: anywhere; }
+  .meta { color: var(--soft); font-size: 15px; margin: 0 0 6px; }
+  .count { background: var(--wash); border-left: 4px solid var(--accent); padding: 14px 16px; margin: 24px 0 0; font-size: 15px; }
+  .count b { font-variant-numeric: tabular-nums; }
+  .answer { font-size: 19px; }
+  ol.findings { list-style: none; margin: 0; padding: 0; counter-reset: f; }
+  ol.findings > li { counter-increment: f; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  ol.findings > li:last-child { border-bottom: 0; }
+  ol.findings h3::before { content: counter(f) ". "; color: var(--soft); }
+  .label { display: inline-block; font-size: 13px; font-weight: 700; padding: 2px 8px; margin-right: 8px; border: 1px solid currentColor; }
+  .high { color: var(--good); } .medium { color: var(--warn); } .low { color: var(--bad); }
+  .seats { font-size: 15px; color: var(--soft); margin: 6px 0 0; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 18px; }
+  .pair > div { background: var(--wash); padding: 14px 16px; }
+  .pair .who { font-size: 13px; font-weight: 700; color: var(--soft); margin: 0 0 4px; }
+  .settle { border-left: 4px solid var(--ink); padding: 4px 0 4px 16px; margin: 0 0 18px; }
+  ul, ol.steps { padding-left: 22px; margin: 0 0 14px; }
+  li { margin: 0 0 8px; }
+  .say { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .say > div { border-top: 4px solid var(--line); padding-top: 10px; }
+  .say .ok { border-color: var(--good); } .say .care { border-color: var(--warn); } .say .no { border-color: var(--bad); }
+  .say ul { font-size: 15px; }
+  ol.sources { padding-left: 22px; font-size: 15px; }
+  ol.sources li { margin: 0 0 12px; }
+  .v { font-size: 12px; font-weight: 700; padding: 1px 6px; margin-left: 6px; border: 1px solid currentColor; white-space: nowrap; }
+  .v.confirmed { color: var(--good); } .v.corrected { color: var(--warn); } .v.notfound, .v.wrong { color: var(--bad); }
+  .made { color: var(--soft); font-size: 15px; }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .pair, .say { grid-template-columns: 1fr; }
+  }
+  @media print { main { padding: 0; } h2 { break-after: avoid; } }
+</style>
+</head>
+<body>
+<main>
+
+  <p class="meta">Storm Research report</p>
+  <h1>{{QUESTION}}</h1>
+  <p class="meta">Written {{DATE}} for {{READER_AND_DECISION}}</p>
+
+  <!-- Fill this in at step 6. The numbers must be true. -->
+  <p class="count">
+    <b>{{N_CHECKED}}</b> sources opened and checked:
+    <b>{{N_CONFIRMED}}</b> confirmed, <b>{{N_CORRECTED}}</b> corrected,
+    <b>{{N_NOT_FOUND}}</b> not found, <b>{{N_WRONG}}</b> wrong and removed.
+  </p>
+
+  <h2>The short answer</h2>
+  <p class="answer">{{WHAT_IS_SETTLED}}</p>
+  <p>{{WHAT_IS_STILL_ARGUED}}</p>
+
+  <h2>What we know</h2>
+  <p class="meta">Most reliable first.</p>
+  <ol class="findings">
+    <!-- Repeat this block, up to five times. Label class: high, medium or low. -->
+    <li>
+      <h3>{{FINDING}}</h3>
+      <p>{{ONE_OR_TWO_SENTENCES_WITH_THE_FIGURE_AND_ITS_SOURCE}}</p>
+      <p class="seats">
+        <span class="label high">High confidence</span>
+        Supported by {{SEATS}}. Challenged by {{SEAT_OR_NOBODY}}.
+      </p>
+    </li>
+  </ol>
+
+  <h2>Where the sources disagree</h2>
+  <!-- Repeat one pair per disagreement. -->
+  <div class="pair">
+    <div><p class="who">{{SEAT_A}}</p><p>{{CLAIM_A_AND_SOURCE}}</p></div>
+    <div><p class="who">{{SEAT_B}}</p><p>{{CLAIM_B_AND_SOURCE}}</p></div>
+  </div>
+  <p class="settle"><b>What would settle it:</b> {{THE_ONE_FACT_THAT_WOULD_END_THE_BIGGEST_DISAGREEMENT}}</p>
+
+  <h2>What nobody covered</h2>
+  <p>{{THE_GAP_NO_SEAT_LOOKED_AT_AND_WHY_IT_MATTERS}}</p>
+
+  <h2>What to do</h2>
+  <ol class="steps">
+    <li>{{ACTION_FOR_THIS_READER}}</li>
+  </ol>
+
+  <h2>What you can say</h2>
+  <div class="say">
+    <div class="ok"><h3>Safe to say</h3><ul><li>{{CLAIM}}</li></ul></div>
+    <div class="care"><h3>Say with a caveat</h3><ul><li>{{CLAIM_AND_THE_CAVEAT}}</li></ul></div>
+    <div class="no"><h3>Do not say</h3><ul><li>{{CLAIM_AND_WHY_NOT}}</li></ul></div>
+  </div>
+
+  <h2>Not confirmed</h2>
+  <p class="meta">Claims a researcher brought back that the reviewers could not find in the source. Treat them as leads.</p>
+  <ul><li>{{CLAIM_AND_WHERE_IT_WAS_SAID_TO_COME_FROM}}</li></ul>
+
+  <h2>Sources</h2>
+  <ol class="sources">
+    <!-- Verdict class: confirmed, corrected or notfound. A source judged wrong is taken out of this list. -->
+    <li>{{AUTHOR_OR_ORGANIZATION}}. {{TITLE}}. {{DATE}}. <a href="{{URL}}">{{URL}}</a> <span class="v confirmed">Confirmed</span></li>
+  </ol>
+
+  <h2>How this was made</h2>
+  <p class="made">Claude researched the question from five points of view: {{THE_FIVE_SEATS}}. Claude chose those five. When they agree, treat it as a strong lead. It is not the same as five independent experts agreeing.</p>
+  <p class="made">After the report was written, separate reviewers that had not seen it opened each source and compared it with what the report says. The count at the top is the result.</p>
+  <p class="made">Method: STORM, Stanford OVAL lab. Skill: Storm Research by Toffer Lorenzana, toffspot.com.</p>
+
+</main>
+</body>
+</html>

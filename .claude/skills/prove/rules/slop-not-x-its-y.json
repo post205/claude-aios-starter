@@ -1,0 +1,44 @@
+{
+  "id": "slop-not-x-its-y",
+  "added": "2026-12-18",
+  "why": "A common AI tell. It ships with the kit as a starting point. If you write this way yourself, delete this file.",
+  "files": [
+    "*.html",
+    "*.htm",
+    "*.md",
+    "*.txt"
+  ],
+  "not_files": [
+    "CLAUDE.md",
+    "README.md",
+    "SKILL.md",
+    "EXPANSIONS.md",
+    "START-HERE.txt",
+    "LICENSE*",
+    "SKILLS.md",
+    "slop-register.md",
+    "aios-intake.md"
+  ],
+  "not_paths": [
+    "/references/",
+    "/archives/",
+    "/audits/",
+    "/brainstorms/",
+    "/research/"
+  ],
+  "target": "prose",
+  "pattern": "\\b(?:it|this|that)(?:'s not| is not| isn't| wasn't| was not) (?:just |only |merely )?[\\w' -]{1,30}[,.;:—–-] ?(?:it|this|that)(?:'s| is| was)\\b|\\bnot just \\w+[\\w' -]{0,30}, but\\b",
+  "flags": "i",
+  "message": "A 'not X, it's Y' contrast is in the writing. State Y on its own.",
+  "fails": [
+    "It's not a tool, it's a habit.",
+    "This isn't a website. It's a storefront.",
+    "It is not a cost. It is an investment.",
+    "Not just software, but a partner."
+  ],
+  "passes": [
+    "It is a habit.",
+    "The shop isn't open on Sunday. It is open Monday.",
+    "The price isn't final. This is a draft."
+  ]
+}

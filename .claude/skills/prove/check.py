@@ -53,7 +53,7 @@ def load_rules(for_path=None):
                 for key in ('id', 'pattern', 'message'):
                     if not isinstance(rule.get(key), str) or not rule[key]:
                         raise ValueError('"%s" is missing' % key)
-                for key in ('files', 'not_files', 'paths', 'not_paths', 'fails', 'passes'):
+                for key in ('files', 'not_files', 'paths', 'not_paths', 'doc_paths', 'fails', 'passes'):
                     if isinstance(rule.get(key), str):
                         rule[key] = [rule[key]]
                 rule['_re'] = re.compile(rule['pattern'], flags_of(str(rule.get('flags', ''))))
@@ -97,6 +97,28 @@ def visible_text(src):
     return html.unescape(s)
 
 
+def prose(src):
+    """Sentences a reader reads: a page's visible text, or a document without its
+    front matter, code, links and quoted lines."""
+    s = src.replace('\r\n', '\n').replace('\r', '\n')
+    # A page has closing tags. A document with one stray <br> or "<10k" does not.
+    is_page = re.search(r'<!doctype|<html\b|<body\b|</[a-z][a-z0-9]*\s*>', s, re.I)
+    if is_page:
+        s = re.sub(r'<blockquote\b.*?</blockquote>', ' ', s, flags=re.S | re.I)
+        s = visible_text(s)
+    else:
+        s = re.sub(r'\A\s*---\n.*?\n---\n', ' ', s, flags=re.S)
+        s = re.sub(r'```.*?```', ' ', s, flags=re.S)
+        s = re.sub(r'`[^`\n]*`', ' ', s)
+        s = re.sub(r'(?m)^[ \t]*>.*$', ' ', s)
+    s = re.sub(r'https?://\S+', ' ', s)
+    # Curly quotes and wrapped lines must not hide a phrase.
+    s = s.replace('\u2019', "'").replace('\u2018', "'").replace('\u201c', '"').replace('\u201d', '"')
+    s = re.sub(r'[ \t\xa0]+', ' ', s)
+    s = re.sub(r'(?<=\S) ?\n ?(?=\S)', ' ', s)
+    return s
+
+
 def headings(src):
     """The text of every h1 and h2, children included."""
     s = re.sub(r'<!--.*?-->', ' ', src, flags=re.S)
@@ -119,6 +141,10 @@ def applies(rule, path):
         return False
     if any(p in full for p in rule.get('not_paths', [])):
         return False
+    # doc_paths: a page is checked anywhere, but a document (.md, .txt) only in these folders.
+    doc_paths = rule.get('doc_paths')
+    if doc_paths and name.lower().endswith(('.md', '.txt', '.markdown')) and not any(p in full for p in doc_paths):
+        return False
     return True
 
 
@@ -131,7 +157,7 @@ def check_text(rule, src):
             if rule['_re'].search(h):
                 hits.append((h, h[:90]))
     else:
-        text = visible_text(src) if target == 'text' else src
+        text = visible_text(src) if target == 'text' else prose(src) if target == 'prose' else src
         for m in rule['_re'].finditer(text):
             a = max(0, m.start() - 35)
             hits.append((m.group(0), ' '.join(text[a:m.end() + 35].split())[:110]))

@@ -1,0 +1,42 @@
+{
+  "id": "slop-setup-sentences",
+  "added": "2026-12-18",
+  "why": "A common AI tell. It ships with the kit as a starting point. If you write this way yourself, delete this file.",
+  "files": [
+    "*.html",
+    "*.htm",
+    "*.md",
+    "*.txt"
+  ],
+  "not_files": [
+    "CLAUDE.md",
+    "README.md",
+    "SKILL.md",
+    "EXPANSIONS.md",
+    "START-HERE.txt",
+    "LICENSE*",
+    "SKILLS.md",
+    "slop-register.md",
+    "aios-intake.md"
+  ],
+  "not_paths": [
+    "/references/",
+    "/archives/",
+    "/audits/",
+    "/brainstorms/",
+    "/research/"
+  ],
+  "target": "prose",
+  "pattern": "\\bhere's the thing\\b|\\blet's dive in\\b|\\blet's break it down\\b|\\bit's worth noting\\b|\\bit's important to note\\b|\\bin conclusion\\b|\\bin today's world\\b|\\bthe truth is\\b",
+  "flags": "i",
+  "message": "A setup phrase announces what is coming. Delete it and start with the point.",
+  "fails": [
+    "Here's the thing: most owners never check.",
+    "It’s worth noting that prices change in January.",
+    "Let's dive in."
+  ],
+  "passes": [
+    "Most owners never check.",
+    "Count the till at the end of the day."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "slop-chatbot-phrases",
+  "added": "2026-12-18",
+  "why": "A common AI tell. It ships with the kit as a starting point. If you write this way yourself, delete this file.",
+  "files": [
+    "*.html",
+    "*.htm",
+    "*.md",
+    "*.txt"
+  ],
+  "not_files": [
+    "CLAUDE.md",
+    "README.md",
+    "SKILL.md",
+    "EXPANSIONS.md",
+    "START-HERE.txt",
+    "LICENSE*",
+    "SKILLS.md",
+    "slop-register.md",
+    "aios-intake.md"
+  ],
+  "not_paths": [
+    "/references/",
+    "/archives/",
+    "/audits/",
+    "/brainstorms/",
+    "/research/"
+  ],
+  "target": "prose",
+  "pattern": "\\bgreat question\\b|\\bI hope this helps\\b|\\bI'd be happy to\\b|\\bas an AI (?:language )?(?:model|assistant)\\b|^(?:Certainly|Absolutely)!",
+  "flags": "im",
+  "message": "A chatbot phrase is in the writing. People do not write this to each other. Cut it.",
+  "fails": [
+    "Great question! Our hours are nine to five.",
+    "I hope this helps.",
+    "As an AI assistant, I cannot say."
+  ],
+  "passes": [
+    "Our hours are nine to five.",
+    "I work as an AI consultant.",
+    "Feel free to call me."
+  ]
+}

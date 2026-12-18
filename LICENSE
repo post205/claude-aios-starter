@@ -51,3 +51,8 @@ SOFTWARE.
 
 Third-party notices for the bundled 3D renderer are in
 .claude/skills/3d-brain/assets/template/THIRD-PARTY-NOTICES.txt.
+
+---
+
+The stop-slop skill in .claude/skills/stop-slop/ is by Hardik Pandya, MIT License.
+Its own notice is in .claude/skills/stop-slop/LICENSE.

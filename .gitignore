@@ -6,5 +6,6 @@ __pycache__/
 node_modules/
 .claude/settings.local.json
 audits/
+research/
 brainstorms/
 imports/

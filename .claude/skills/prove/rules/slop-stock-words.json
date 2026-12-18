@@ -1,0 +1,42 @@
+{
+  "id": "slop-stock-words",
+  "added": "2026-12-18",
+  "why": "A common AI tell. It ships with the kit as a starting point. If you write this way yourself, delete this file.",
+  "files": [
+    "*.html",
+    "*.htm",
+    "*.md",
+    "*.txt"
+  ],
+  "not_files": [
+    "CLAUDE.md",
+    "README.md",
+    "SKILL.md",
+    "EXPANSIONS.md",
+    "START-HERE.txt",
+    "LICENSE*",
+    "SKILLS.md",
+    "slop-register.md",
+    "aios-intake.md"
+  ],
+  "not_paths": [
+    "/references/",
+    "/archives/",
+    "/audits/",
+    "/brainstorms/",
+    "/research/"
+  ],
+  "target": "prose",
+  "pattern": "\\bdelv(?:e|es|ed|ing)\\b|\\btapestry\\b|\\btestament to\\b|\\bseamlessly\\b|\\bseamless (?:experience|integration|booking|process|transition|solution)s?\\b|\\bsupercharg(?:e|es|ed|ing)\\b|\\bgame-?changer\\b|\\bcutting-edge\\b|\\bfast-paced\\b|\\bever-evolving\\b|\\bnavigat(?:e|ing) the complexit\\w+\\b|\\bworld-class\\b",
+  "flags": "i",
+  "message": "A stock AI word is in the writing. Say the concrete thing it stands for.",
+  "fails": [
+    "Let's delve into what makes our seamless booking a game-changer.",
+    "In today's fast-paced world, we offer world-class service."
+  ],
+  "passes": [
+    "Clients book in two taps.",
+    "Unlock your phone first.",
+    "Her blood pressure was elevated."
+  ]
+}

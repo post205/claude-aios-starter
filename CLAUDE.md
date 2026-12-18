@@ -19,7 +19,11 @@ Judgment is the layer that governs you. Default to drafting for review over send
 - `/link` — Makes a new file, folder or project findable from this manual.
 - `/audit` — Stack gap report, five layers out of 100, saved to `audits/` and compared with the last run. Day 7, then weekly.
 - `/level-up` — Weekly Shift interview. Find one automation or close one audit gap. One shipped thing per week.
-- `/prove` — Before anything is called done, sent or published. Five steps, and a checker that holds repeated corrections as pass/fail tests.
+- `/storm-research` — Before a decision that rests on unchecked facts. Five points of view, where the sources disagree, every source checked. Saves a report to `research/`.
+- `/taste` — Before designing a page, slide or poster. Searches the Taste design library, shows three references, builds from the one the user picks, then opens the result and looks at it. Needs the user's free Taste account.
+- `/prove` — Before anything is called done, sent or published. Five steps, a checker that holds repeated corrections as pass/fail tests, and a fresh reviewer for writing.
+- `/slop-register` — When the user says a line sounds like AI. Records it in `references/slop-register.md` and turns it into a check. Read that file before writing in the user's voice.
+- `/stop-slop` — Takes common AI wording out of a draft.
 - `/3d-brain` — Builds a local 3D globe of your saved notes, to explore and to show people. Needs Node.js 22.
 
 ## Where things live
@@ -29,6 +33,7 @@ Judgment is the layer that governs you. Default to drafting for review over send
 - `connections.md` — registry of every system your AIOS can reach
 - `decisions/log.md` — append-only record of decisions and why
 - `brainstorms/` — dated `/grill-me` captures. What was said that day. Current truth lives in `context/`.
+- `research/` — `/storm-research` reports. Each one lists its sources and which were confirmed.
 - `audits/` — dated `/audit` reports. A record of how the system scored, not a source of business facts.
 - `archives/` — old stuff. Don't delete. Move here.
 

@@ -60,9 +60,11 @@ Full breakdown in [`references/the-stack.md`](references/the-stack.md). `/audit`
 
 ---
 
-## What ships — 7 skills
+## What ships — 11 skills
 
-One sets you up. Two keep what it knows current. Two keep it improving. One checks the work. One lets you see it.
+One sets you up. One researches. One finds design references. Three check the work and the writing. Two keep it improving. Two keep what it knows current. One lets you see it.
+
+Who made each one is in [`SKILLS.md`](SKILLS.md). The ones made by Toffer say so in their description.
 
 | Skill | Type | When to run |
 |---|---|---|
@@ -71,14 +73,20 @@ One sets you up. Two keep what it knows current. Two keep it improving. One chec
 | `/link` | Routing, any time | When you add a project, a folder or an important file. Adds one line so your AIOS can find it later. |
 | `/audit` | Recurring, structural | Day 7, then weekly. Scores the five layers out of 100 on evidence, saves a dated report, and compares it with the last one. Changes nothing else. |
 | `/level-up` | Recurring, functional | Day 14, then weekly. The Shift interview. One run = one shipped automation, or one audit gap closed and proven. |
-| `/prove` | Check, any time | Before anything is called done, sent or published. Five steps, plus a checker that turns the corrections you repeat into pass/fail tests. |
+| `/storm-research` | Research, any time | Before a decision that rests on facts you have not checked. Five points of view, where the sources disagree, and every source opened and checked. By Toffer. |
+| `/taste` | Design, any time | Before a website, slide or poster is designed. Searches the Taste design library, shows three real references, and builds from the one you pick. Needs a free Taste account. By Toffer. |
+| `/prove` | Check, any time | Before anything is called done, sent or published. Five steps, a checker that turns the corrections you repeat into pass/fail tests, and a fresh reviewer for writing. By Toffer. |
+| `/slop-register` | Check, any time | When a line sounds like AI to you. Records the line and your reason, and turns it into a check so it does not come back. By Toffer. |
+| `/stop-slop` | Check, any time | When a draft needs the common AI wording taken out. By Hardik Pandya. |
 | `/3d-brain` | Explorer, optional | When you have enough notes to be worth looking at. Builds a 3D globe of your saved knowledge on your own machine. Needs Node.js 22. |
 
 `/audit` asks *"is this built right?"* `/level-up` asks *"what leverage am I still missing?"* Run them in that order — fixing structure first makes the capability planning worth doing.
 
 `/onboard` is a snapshot of you on Day 1. `/grill-me` is how that snapshot stays true. Run it when you take on a new client type, change your pricing, or cannot explain a plan cleanly yet.
 
-You add every skill after these seven yourself, through `/level-up`. That's the design.
+You add every skill after these eleven yourself, through `/level-up`. That's the design.
+
+Already have an older copy of this kit? [`SKILLS.md`](SKILLS.md) has one line to paste that adds the new skills without touching your files.
 
 ---
 
@@ -103,6 +111,7 @@ You add every skill after these seven yourself, through `/level-up`. That's the 
 AIOS/
 ├── README.md
 ├── START-HERE.txt                ← The first steps, in plain text.
+├── SKILLS.md                     ← Every skill, who made it, and how to add one later.
 ├── CLAUDE.md                     ← Your operating manual. Filled by /onboard.
 ├── EXPANSIONS.md                 ← What to add as you outgrow the base
 ├── LICENSE
@@ -118,6 +127,7 @@ AIOS/
 ├── archives/                     ← Old stuff. Don't delete. Move it here.
 ├── brainstorms/                  ← Created by /grill-me. Saved interviews (gitignored)
 ├── audits/                       ← Created by /audit. Dated reports (gitignored)
+├── research/                     ← Created by /storm-research. Reports (gitignored)
 └── .claude/
     └── skills/
         ├── onboard/SKILL.md
@@ -125,7 +135,11 @@ AIOS/
         ├── link/SKILL.md
         ├── audit/SKILL.md
         ├── level-up/SKILL.md
-        ├── prove/                ← Skill plus its checker and your rules
+        ├── storm-research/       ← Skill plus its report page
+        ├── taste/SKILL.md
+        ├── prove/                ← Skill plus its checker, the prose judge and your rules
+        ├── slop-register/        ← Skill plus the blank register
+        ├── stop-slop/            ← Hardik Pandya's skill, with its license
         └── 3d-brain/             ← Skill plus the app it builds from
 ```
 
@@ -146,6 +160,8 @@ When you do wire something, prefer a thin command or script you call on demand o
 MIT. See [`LICENSE`](LICENSE). Use it, fork it, teach it, sell what you build with it.
 
 The frameworks, The Shift and The Stack, and the writing in this kit are Toffer Lorenzana's. The kit began from Nate Herk's MIT-licensed [AIS-OS](https://github.com/nateherkai/AIS-OS). The `/3d-brain` application is his work, and `/grill-me`, `/link` and the audit history are adapted from his. His copyright notice is kept in `LICENSE`, as the license requires.
+
+`/storm-research`, `/taste`, `/prove` and `/slop-register` are Toffer's. Storm Research uses the STORM method from Stanford's OVAL lab. `/taste` works on the Taste Search API by Taste Labs, which is their product and needs your own free account. `/stop-slop` is by Hardik Pandya, MIT-licensed, and its own `LICENSE` is kept in its folder.
 
 ---
 
